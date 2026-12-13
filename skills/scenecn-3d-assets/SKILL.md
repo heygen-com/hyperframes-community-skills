@@ -39,7 +39,7 @@ binaries).
 ## Network calls, file changes, and side effects
 
 - **Read-only network calls**:
-  - `npx -y github:WhyTan00/scenecn#v0.2.0 ...` downloads the pinned `v0.2.0`
+  - `npx -y @whytan/scenecn@0.2.0 ...` downloads the pinned `v0.2.0`
     open-source release tarball from GitHub (`github.com/WhyTan00/scenecn`) and
     installs its runtime dependencies from the npm registry.
   - Optional static index lookup fetches public read-only files from
@@ -58,9 +58,9 @@ binaries).
 Run the pinned CLI (zero local clone required):
 
 ```bash
-npx -y github:WhyTan00/scenecn#v0.2.0 list
-npx -y github:WhyTan00/scenecn#v0.2.0 list --tier S --category devices
-npx -y github:WhyTan00/scenecn#v0.2.0 list --query "bar chart"
+npx -y @whytan/scenecn@0.2.0 list
+npx -y @whytan/scenecn@0.2.0 list --tier S --category devices
+npx -y @whytan/scenecn@0.2.0 list --query "bar chart"
 ```
 
 Or connect the read-only stdio MCP server (`search_assets`, `get_asset`,
@@ -71,7 +71,7 @@ Or connect the read-only stdio MCP server (`search_assets`, `get_asset`,
   "mcpServers": {
     "scenecn": {
       "command": "npx",
-      "args": ["-y", "github:WhyTan00/scenecn#v0.2.0", "mcp"]
+      "args": ["-y", "@whytan/scenecn@0.2.0", "mcp"]
     }
   }
 }
@@ -80,7 +80,7 @@ Or connect the read-only stdio MCP server (`search_assets`, `get_asset`,
 ### 2. Copy standalone source into the HyperFrames project
 
 ```bash
-npx -y github:WhyTan00/scenecn#v0.2.0 add flagship-phone --out src/3d/scenecn
+npx -y @whytan/scenecn@0.2.0 add flagship-phone --out src/3d/scenecn
 ```
 
 ### 3. Wire deterministic frame seeking in HyperFrames
