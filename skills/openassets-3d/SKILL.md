@@ -1,18 +1,19 @@
 ---
-name: scenecn-3d-assets
+name: openassets-3d
 description: >
   Add deterministic, photoreal, pure-TypeScript Three.js / WebGPU 3D assets
-  (smartphones, laptops, AI chips, server racks, 3D charts, network globes,
-  drones, studio cycloramas, camera dolly rigs) into HyperFrames compositions
-  without binary .glb blobs. Trigger on: "3D product reveal", "3D device in
-  HyperFrames", "3D bar chart", "Three.js asset", "procedural 3D prop",
-  "scenecn".
+  from OpenAssets-3D (smartphones, laptops, AI chips, server racks, 3D charts,
+  network globes, drones, studio cycloramas, camera dolly rigs) into HyperFrames
+  compositions without binary .glb blobs. Trigger on: "3D product reveal",
+  "3D device in HyperFrames", "3D bar chart", "Three.js asset",
+  "procedural 3D prop", "OpenAssets-3D", "openassets".
 ---
 
-# scenecn 3D Assets for HyperFrames
+# OpenAssets-3D for HyperFrames
 
 Install self-contained, frame-deterministic procedural Three.js / WebGPU 3D
-assets into a HyperFrames project via `scenecn` (MIT-licensed, 20 assets across
+assets into a HyperFrames project via **`OpenAssets-3D`** — the flagship 3D
+registry in the `OpenAssets` open-source family (MIT-licensed, 20 assets across
 7 categories, 1.1–3.5 KB gzipped per asset, zero external `.glb` or texture
 binaries).
 
@@ -30,7 +31,7 @@ binaries).
 ## Required inputs, tools, dependencies, and credentials
 
 - **Inputs**: Asset slug (or category/keyword query) and target output directory
-  inside the HyperFrames project (e.g. `src/3d/scenecn`).
+  inside the HyperFrames project (e.g. `src/3d/openassets-3d`).
 - **Tools & runtime**: Node.js 20+ (`npx`), and `three` (`>=0.180.0`) in the
   target HyperFrames composition.
 - **Credentials & cost**: None. All assets and CLI/MCP operations are free,
@@ -39,11 +40,12 @@ binaries).
 ## Network calls, file changes, and side effects
 
 - **Read-only network calls**:
-  - `npx -y @whytan/scenecn@0.2.0 ...` downloads the pinned `v0.2.0`
-    open-source release tarball from GitHub (`github.com/WhyTan00/scenecn`) and
-    installs its runtime dependencies from the npm registry.
+  - `npx -y @whytan/openassets-3d@0.3.0 ...` downloads the pinned `0.3.0`
+    open-source package from npm (`https://www.npmjs.com/package/@whytan/openassets-3d`,
+    source at `https://github.com/WhyTan00/openassets-3d`) and installs its
+    runtime dependencies from the npm registry.
   - Optional static index lookup fetches public read-only files from
-    `https://whytan00.github.io/scenecn/llms.txt` or `registry.json`.
+    `https://whytan00.github.io/openassets-3d/llms.txt` or `registry.json`.
   - No user data, prompts, or local files are ever uploaded.
 - **File changes**:
   - `add <slug> --out <dir>` writes only `<dir>/<slug>.ts` and minimal helper
@@ -58,20 +60,20 @@ binaries).
 Run the pinned CLI (zero local clone required):
 
 ```bash
-npx -y @whytan/scenecn@0.2.0 list
-npx -y @whytan/scenecn@0.2.0 list --tier S --category devices
-npx -y @whytan/scenecn@0.2.0 list --query "bar chart"
+npx -y @whytan/openassets-3d@0.3.0 list
+npx -y @whytan/openassets-3d@0.3.0 list --tier S --category devices
+npx -y @whytan/openassets-3d@0.3.0 list --query "bar chart"
 ```
 
-Or connect the read-only stdio MCP server (`search_assets`, `get_asset`,
-`fetch_asset`, `list_taxonomy`):
+Or connect the read-only stdio MCP server (`openassets-3d-mcp`, exposing
+`search_assets`, `get_asset`, `fetch_asset`, `list_taxonomy`):
 
 ```json
 {
   "mcpServers": {
-    "scenecn": {
+    "openassets-3d": {
       "command": "npx",
-      "args": ["-y", "@whytan/scenecn@0.2.0", "mcp"]
+      "args": ["-y", "@whytan/openassets-3d@0.3.0", "mcp"]
     }
   }
 }
@@ -80,7 +82,7 @@ Or connect the read-only stdio MCP server (`search_assets`, `get_asset`,
 ### 2. Copy standalone source into the HyperFrames project
 
 ```bash
-npx -y @whytan/scenecn@0.2.0 add flagship-phone --out src/3d/scenecn
+npx -y @whytan/openassets-3d@0.3.0 add flagship-phone --out src/3d/openassets-3d
 ```
 
 ### 3. Wire deterministic frame seeking in HyperFrames
@@ -91,8 +93,8 @@ with zero `Math.random()` / `Date.now()` / `requestAnimationFrame()`):
 
 ```ts
 import * as THREE from 'three';
-import flagshipPhone from './3d/scenecn/flagship-phone.js';
-import { createStudioRig } from './3d/scenecn/_core/index.js';
+import flagshipPhone from './3d/openassets-3d/flagship-phone.js';
+import { createStudioRig } from './3d/openassets-3d/_core/index.js';
 
 const durationSec = 5.0;
 const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
@@ -135,9 +137,9 @@ export function seekTo(timeSec: number) {
 
 1. Confirm the copied files exist and import cleanly with only `three`:
    ```bash
-   ls src/3d/scenecn
+   ls src/3d/openassets-3d
    ```
 2. Verify determinism by calling `seekTo(2.2)` -> `seekTo(0)` -> `seekTo(2.2)`
    and confirming identical visual output and zero browser console errors.
 3. Optional interactive preview of all 20 assets (including Realtime PBR vs.
-   WebGPU Path-Traced studio): https://whytan00.github.io/scenecn/
+   WebGPU Path-Traced studio): https://whytan00.github.io/openassets-3d/
