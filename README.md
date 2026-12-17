@@ -28,6 +28,7 @@ directory under `skills/` is independent and can be installed on its own.
 | [`session-story`](skills/session-story/) | Has your agent animate a typical session with you, start to finish: your real messages arrive as paper planes, mallets and butterflies in a room it decorates from what it knows about you, scored with music it composes itself. |
 | [`vox-explainer`](skills/vox-explainer/) | Builds 60–90 second, collage-style HyperFrames explainers from a topic, document, or link. |
 | [`x-posting-license`](skills/x-posting-license/) | Renders a 10s animated "posting license" ID-card video for any X profile from a locked composition template. |
+| [`airtight`](skills/airtight/) | Runs complex workflows through 8 separated roles with zero-history Goldfish audits, automatic sanctions, and a gating ledger CLI (includes software-engineering and HyperFrames video variants). |
 
 ## Install skills
 
