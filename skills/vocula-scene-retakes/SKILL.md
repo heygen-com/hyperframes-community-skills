@@ -50,3 +50,5 @@ Render a copy with the project's pinned HyperFrames installation. Listen through
 ## Offline verification
 
 Run `node "$SKILL_DIR/scripts/check.mjs" --test` without npm, an account or network. It exercises invented word times, a shifted scene, overrun, invalid timestamps and a missing line. Cancellation before recording must leave the composition untouched. For an optional live check use a fictional three-scene project and the consent steps above.
+
+For a local practice edit, follow the [three-scene example](references/locked-picture.md) using your own footage.
